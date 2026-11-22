@@ -24,4 +24,4 @@ Tools:
 
 The endpoint cannot edit or delete shares.
 # Contributing
-Got any contribution? feel free to submit a PR.
+Got any contribution? feel free to do so.
