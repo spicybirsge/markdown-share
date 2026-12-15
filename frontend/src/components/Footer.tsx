@@ -14,7 +14,7 @@ const GROUPS: {
       { href: "/new", label: "Create a share" },
       { href: "/#mcp", label: "MCP for agents" },
       {
-        href: "https://markdownshare.docs.deltify.net/",
+        href: "https://docs.markdownshare.shaheerahamed.com/",
         label: "Documentation",
         external: true,
       },
