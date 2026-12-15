@@ -12,7 +12,7 @@ const LINKS = [
   { href: "/list", label: "Public shares", external: false },
   { href: "/#mcp", label: "MCP", external: false },
   {
-    href: "https://markdownshare.docs.deltify.net/",
+    href: "https://docs.markdownshare.shaheerahamed.com/",
     label: "Docs",
     external: true,
   },
