@@ -3,13 +3,21 @@ import { ArrowUpRight } from "lucide-react";
 import Logo from "@/components/Logo";
 import GithubIcon from "@/components/GithubIcon";
 
-const GROUPS = [
+const GROUPS: {
+  title: string;
+  links: { href: string; label: string; external?: boolean }[];
+}[] = [
   {
     title: "Product",
     links: [
       { href: "/list", label: "Public shares" },
       { href: "/new", label: "Create a share" },
       { href: "/#mcp", label: "MCP for agents" },
+      {
+        href: "https://markdownshare.docs.deltify.net/",
+        label: "Documentation",
+        external: true,
+      },
     ],
   },
   {
@@ -44,9 +52,14 @@ export default function Footer() {
                     <li key={link.href}>
                       <Link
                         href={link.href}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                        target={link.external ? "_blank" : undefined}
+                        rel={link.external ? "noreferrer" : undefined}
+                        className="group inline-flex items-center gap-1 text-sm text-muted-foreground transition-colors hover:text-foreground"
                       >
                         {link.label}
+                        {link.external ? (
+                          <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
+                        ) : null}
                       </Link>
                     </li>
                   ))}

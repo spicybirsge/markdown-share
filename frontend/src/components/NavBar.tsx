@@ -9,8 +9,13 @@ import GithubIcon from "@/components/GithubIcon";
 import { cn } from "@/lib/utils";
 
 const LINKS = [
-  { href: "/list", label: "Public shares" },
-  { href: "/#mcp", label: "MCP" },
+  { href: "/list", label: "Public shares", external: false },
+  { href: "/#mcp", label: "MCP", external: false },
+  {
+    href: "https://markdownshare.docs.deltify.net/",
+    label: "Docs",
+    external: true,
+  },
 ];
 
 export default function NavBar() {
@@ -65,13 +70,18 @@ export default function NavBar() {
             <Link
               key={link.href}
               href={link.href}
+              target={link.external ? "_blank" : undefined}
+              rel={link.external ? "noreferrer" : undefined}
               aria-current={isActive(link.href) ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-2 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
+                "inline-flex items-center gap-1 rounded-full px-3.5 py-2 text-[13.5px] font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground",
                 isActive(link.href) && "bg-muted text-foreground"
               )}
             >
               {link.label}
+              {link.external ? (
+                <ArrowUpRight className="size-3 opacity-60" />
+              ) : null}
             </Link>
           ))}
         </nav>
@@ -118,6 +128,8 @@ export default function NavBar() {
               <Link
                 key={link.href}
                 href={link.href}
+                target={link.external ? "_blank" : undefined}
+                rel={link.external ? "noreferrer" : undefined}
                 onClick={() => setOpen(false)}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
